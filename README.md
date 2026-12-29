@@ -12,8 +12,8 @@ Aplicación web educativa que implementa el método de la esquina noroeste para 
 1. Abre `index.html` en el navegador.
 2. Escribe el número de **fuentes** (filas) y **destinos** (columnas).
 3. Pulsa **Genera una tabla**.
-4. Llena la tabla con los costos, ofertas y demandas correspondientes.
-5. Pulsa **Resolver** para calcular el resultado; se muestra una tabla con las asignaciones y el costo total.
+4. Llena la tabla con los costos, ofertas y demandas correspondientes. La esquina inferior derecha muestra la oferta total / demanda total y avisa si el problema está desbalanceado.
+5. Pulsa **Resolver** para calcular el resultado; se muestran las asignaciones, el costo total y una explicación paso a paso.
 6. Usa **Crea otra tabla** para empezar de nuevo.
 
 El método asume que la oferta total es igual a la demanda total.

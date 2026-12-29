@@ -1,23 +1,46 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="es" dir="ltr">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Método de Esquina Noroeste</title>
     <link rel="stylesheet" type="text/css" href="estilos.css" />
-
   </head>
   <body>
-    <div class="header">
-      <h1 id="titulo">Metodo de Esquina Noroeste</h1>
-    </div>
-    <div class="container">
-      <form name="datos" id="form1" action="index.html" method="post">
-        <br> Fuentes: <input type="text" name="filas" id="fil" />
-        <br> Destinos: <input type="text" name="columnas" id="col"/>
-        <br><input type="button" value="Genera una tabla" onclick="generaTabla()" id="env">
+    <header class="header">
+      <h1 id="titulo">Método de Esquina Noroeste</h1>
+    </header>
+    <main class="container" id="contenedor">
+      <section class="instrucciones" id="instrucciones">
+        <h2>¿Cómo funciona?</h2>
+        <ol>
+          <li>Escribe el número de <strong>fuentes</strong> (filas) y <strong>destinos</strong> (columnas).</li>
+          <li>Presiona <strong>Genera una tabla</strong>.</li>
+          <li>Llena los <strong>costos unitarios</strong> de cada celda, la <strong>oferta</strong> de cada fuente y la <strong>demanda</strong> de cada destino.</li>
+          <li>Revisa la <strong>esquina inferior derecha</strong> de la tabla: muestra <strong>oferta total / demanda total</strong> y se pone verde si están balanceados o rojo si hay diferencia.</li>
+          <li>Presiona <strong>Resolver</strong> para ver las asignaciones, el costo total y la explicación paso a paso.</li>
+        </ol>
+      </section>
+
+      <form name="datos" id="form1" novalidate>
+        <p class="ayuda">Ingresa el número de fuentes (filas) y destinos (columnas).</p>
+        <div class="campo">
+          <label for="fil">Fuentes:</label>
+          <input type="number" name="filas" id="fil" min="1" step="1" />
+        </div>
+        <div class="campo">
+          <label for="col">Destinos:</label>
+          <input type="number" name="columnas" id="col" min="1" step="1" />
+        </div>
+        <input type="button" value="Genera una tabla" id="env" />
       </form>
-    </div>
-    <input type="button" value="Crea otra tabla" onclick="atras()" id="repito" style="display: none">
+
+      <div id="zona-tabla"></div>
+      <div id="mensaje" class="mensaje" role="alert" aria-live="polite"></div>
+      <div id="zona-resultado"></div>
+
+      <input type="button" value="Crea otra tabla" id="repito" style="display: none">
+    </main>
+    <script src="main.js"></script>
   </body>
-  <script src="main.js"></script>
 </html>

@@ -1,60 +1,351 @@
-body{
-  padding: 0px;
-  margin: 0px;
-  height: auto;
-  width: auto;
+* {
+  box-sizing: border-box;
 }
-.header{
-  background-color: #000000;
-  color: white;
-  padding: 0px;
-  margin: 0px;
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #1f2933;
+}
+
+.header {
+  background-color: #1f2933;
+  color: #ffffff;
+  padding: 1.25rem 1rem;
   text-align: center;
-  height: auto;
+}
+
+#titulo {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.instrucciones {
+  max-width: 760px;
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #ffffff;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.15);
+}
+
+.instrucciones h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.instrucciones ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.4rem;
+}
+
+.instrucciones li {
+  margin: 0.35rem 0;
+  line-height: 1.45;
+}
+
+#form1 {
+  max-width: 430px;
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.15);
+}
+
+.ayuda {
+  margin: 0 0 0.75rem;
+  color: #52606d;
+  font-size: 0.95rem;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.campo label {
+  width: 85px;
+  font-weight: 600;
+}
+
+#fil,
+#col {
+  width: 110px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#env,
+#datos_table,
+#repito {
+  padding: 0.55rem 1rem;
+  margin: 0.5rem 0;
+  border: none;
+  border-radius: 6px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#env:hover,
+#datos_table:hover,
+#repito:hover {
+  background-color: #1d4ed8;
+}
+
+#repito {
+  margin-left: 1rem;
+}
+
+#zona-tabla {
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+#tabla {
+  margin: 0;
+}
+
+.tabla-datos,
+.tabla-resultado,
+.tabla-resumen {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.tabla-datos {
   width: auto;
 }
-.container{
-  margin-left:0px;
-  height: auto;
-  width: auto;
+
+.tabla-datos td,
+.tabla-datos th,
+.tabla-resultado td,
+.tabla-resultado th,
+.tabla-resumen td,
+.tabla-resumen th {
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem;
+  text-align: center;
+  vertical-align: middle;
 }
-#form1{
-  margin-left: 30px;
-  height: auto;
-  width: auto;
+
+.tabla-resultado,
+.tabla-resumen {
+  margin-bottom: 1rem;
 }
-#fil,#col,#env{
-  margin: 10px;
-  height: auto;
-  width: auto;
+
+.tabla-datos thead td,
+.tabla-datos thead th,
+.tabla-resultado thead th,
+.tabla-resumen thead th {
+  background-color: #e4e9f0;
+  font-weight: 600;
 }
-#titulo{
-  padding: 0px;
-  margin: 0px;
-  height: auto;
-  width: auto;
+
+.tabla-resultado caption,
+.tabla-resumen caption {
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  text-align: left;
 }
-#datos_table{
-  padding: 0px;
-  margin-top:10px;
-  height: auto;
-  width: auto;
+
+.etiqueta,
+.esquina {
+  background-color: #f1f5f9;
+  font-weight: 600;
+  white-space: nowrap;
 }
-#tabla{
-  padding: 0px;
-  margin: 10px;
-  height: auto;
-  width: auto;
+
+.oferta,
+.demanda {
+  background-color: #eef6ff;
 }
-#tablas{
-  padding: 0px;
-  margin: 10px;
-  height: auto;
-  width: auto;
+
+.celda {
+  width: 88px;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid #b8c2cc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-align: center;
 }
-#repito{
-  padding: 0px;
-  margin: 10px;
-  height: auto;
-  width: auto;
+
+.celda:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgba(37, 99, 235, 0.2);
+}
+
+.celda.invalido {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.celda-resultado {
+  min-width: 90px;
+}
+
+.celda-resultado.con-asignacion {
+  background-color: #eff6ff;
+}
+
+.costo-unitario {
+  display: block;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.cantidad-asignada {
+  display: inline-block;
+  margin-top: 0.2rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.total-fila {
+  background-color: #eef6ff;
+  font-weight: 600;
+}
+
+.tabla-resumen {
+  max-width: 760px;
+}
+
+.tabla-resumen td,
+.tabla-resumen th {
+  text-align: left;
+}
+
+.tabla-resumen tfoot th,
+.tabla-resumen tfoot td {
+  background-color: #e4e9f0;
+  font-weight: 700;
+}
+
+.total-general {
+  color: #1d4ed8;
+}
+
+.costo-total {
+  margin: 0.75rem 0 1rem;
+  font-size: 1.15rem;
+}
+
+.costo-total strong {
+  color: #1d4ed8;
+  font-size: 1.4rem;
+}
+
+.mensaje {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+
+.mensaje:empty {
+  display: none;
+}
+
+.mensaje.error {
+  border: 1px solid #fecaca;
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.mensaje.exito {
+  border: 1px solid #bbf7d0;
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.resultado h2 {
+  margin: 1rem 0;
+  font-size: 1.25rem;
+}
+
+.explicacion {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.15);
+}
+
+.explicacion h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.explicacion-intro {
+  margin: 0 0 0.75rem;
+  color: #52606d;
+}
+
+.lista-pasos {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+.lista-pasos li {
+  margin: 0.6rem 0;
+  line-height: 1.5;
+}
+
+.explicacion-cierre {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid #e4e9f0;
+}
+
+.balance {
+  min-width: 110px;
+  line-height: 1.3;
+}
+
+.balance-valores {
+  display: block;
+  font-weight: 700;
+}
+
+.balance-estado {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.balance-vacio {
+  background-color: #f1f5f9;
+  color: #52606d;
+}
+
+.balance-ok {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.balance-error {
+  background-color: #fee2e2;
+  color: #991b1b;
 }
